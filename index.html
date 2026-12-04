@@ -149,6 +149,14 @@ body:before{
     overflow:hidden;
 }
 
+.logo-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+    display:block;
+}
+
 .logo-inner::after{
     content:"";
     position:absolute;
@@ -156,9 +164,10 @@ body:before{
     left:-120%;
     width:60%;
     height:100%;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
     transform:skewX(-20deg);
     animation:shineSweep 3.8s ease-in-out infinite;
+    pointer-events:none;
 }
 
 .logo-tag{
@@ -361,7 +370,14 @@ h1 span{
         <!-- Logo Section -->
         <div class="logo-section">
             <div class="logo-frame">
-                <div class="logo-inner">SS</div>
+                <div class="logo-inner" id="logoInner">
+                    <img
+                        src="./images%20(28).jpeg"
+                        alt="Sandeep Sir Logo"
+                        class="logo-img"
+                        onerror="this.remove(); document.getElementById('logoInner').textContent='SS';"
+                    >
+                </div>
             </div>
             <div class="logo-tag">Official Brand Emblem</div>
         </div>
