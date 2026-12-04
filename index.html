@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +22,7 @@ src="https://www.facebook.com/tr?id=1951906502468548&ev=PageView&noscript=1"
     
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thakur Singh | Official Community</title>
+<title>Sandeep Sir | Official Community</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -45,15 +44,42 @@ body{
 body:before{
     content:"";
     position:fixed;
-    width:350px;
-    height:350px;
+    width:360px;
+    height:360px;
     background:#d69b25;
     filter:blur(160px);
-    opacity:.18;
+    opacity:.2;
     top:5%;
     left:50%;
     transform:translateX(-50%);
     z-index:-1;
+    animation:glowPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse{
+    0%{ opacity:.15; transform:translateX(-50%) scale(.95); }
+    100%{ opacity:.26; transform:translateX(-50%) scale(1.08); }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(18px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes floatBadge{
+    0%, 100%{ transform:translateY(0px); }
+    50%{ transform:translateY(-6px); }
+}
+
+@keyframes shineSweep{
+    0%{ left:-120%; }
+    45%, 100%{ left:140%; }
 }
 
 .container{
@@ -61,13 +87,14 @@ body:before{
     max-width:480px;
     margin:auto;
     padding:22px 20px 40px;
+    animation:fadeUp .7s ease-out both;
 }
 
 .topbar{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:12px 0 25px;
+    padding:12px 0 22px;
 }
 
 .brand{
@@ -83,31 +110,73 @@ body:before{
     border:1px solid #a77b26;
     padding:6px 11px;
     border-radius:30px;
+    background:rgba(214,155,37,.08);
 }
 
-.hero{
-    text-align:center;
-    padding:28px 15px;
-    background:linear-gradient(145deg,#1b1710,#100e0b);
-    border:1px solid rgba(226,177,65,.3);
-    border-radius:25px;
-    box-shadow:0 15px 50px #000;
+/* Logo Showcase Section */
+.logo-section{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-bottom:18px;
+    animation:fadeUp .8s ease-out .1s both;
 }
 
-.profile{
-    width:112px;
-    height:112px;
-    margin:0 auto 20px;
+.logo-frame{
+    position:relative;
+    width:116px;
+    height:116px;
+    border-radius:50%;
+    padding:4px;
+    background:linear-gradient(135deg,#fff1c2,#d49c3c,#8a5a0c);
+    box-shadow:0 0 32px rgba(212,156,60,.35);
+    animation:floatBadge 4s ease-in-out infinite;
+    overflow:hidden;
+}
+
+.logo-inner{
+    width:100%;
+    height:100%;
     border-radius:50%;
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:39px;
+    font-size:40px;
     font-weight:800;
     color:#171007;
     background:linear-gradient(135deg,#f8d77a,#b77a16);
-    border:4px solid #fff1c2;
-    box-shadow:0 0 30px #d49c3c55;
+    position:relative;
+    overflow:hidden;
+}
+
+.logo-inner::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:skewX(-20deg);
+    animation:shineSweep 3.8s ease-in-out infinite;
+}
+
+.logo-tag{
+    margin-top:10px;
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#cfa449;
+}
+
+.hero{
+    text-align:center;
+    padding:26px 16px;
+    background:linear-gradient(145deg,#1b1710,#100e0b);
+    border:1px solid rgba(226,177,65,.3);
+    border-radius:25px;
+    box-shadow:0 15px 50px #000;
+    animation:fadeUp .85s ease-out .15s both;
 }
 
 .eyebrow{
@@ -128,13 +197,62 @@ h1 span{
 }
 
 .subtitle{
-    color:#aaa;
+    color:#b5b5b5;
     font-size:13px;
     line-height:1.8;
-    margin:15px 0 25px;
+    margin:15px 0 22px;
+}
+
+/* 6s Redirect Status Box */
+.redirect-box{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(226,177,65,.22);
+    border-radius:12px;
+    padding:11px 14px;
+    margin-bottom:18px;
+    font-size:12px;
+    color:#e6c575;
+}
+
+.progress-track{
+    width:100%;
+    height:5px;
+    background:#262116;
+    border-radius:999px;
+    overflow:hidden;
+    margin-top:8px;
+}
+
+.progress-bar{
+    width:100%;
+    height:100%;
+    background:linear-gradient(90deg,#f5d477,#c28a24);
+    transform-origin:left;
+    animation:shrinkBar 6s linear forwards;
+}
+
+@keyframes shrinkBar{
+    from{ transform:scaleX(1); }
+    to{ transform:scaleX(0); }
+}
+
+.stop-btn{
+    margin-top:8px;
+    background:none;
+    border:none;
+    color:#9c9c9c;
+    font-family:'Poppins',sans-serif;
+    font-size:11px;
+    text-decoration:underline;
+    cursor:pointer;
+}
+
+.stop-btn:hover{
+    color:#e9ba51;
 }
 
 .join-btn{
+    position:relative;
     display:block;
     width:100%;
     padding:16px;
@@ -146,7 +264,8 @@ h1 span{
     color:#171007;
     background:linear-gradient(100deg,#f5d477,#c28a24);
     box-shadow:0 8px 25px #c28a2433;
-    transition:.3s;
+    transition:.3s ease;
+    overflow:hidden;
 }
 
 .join-btn:hover{
@@ -158,6 +277,7 @@ h1 span{
     font-size:19px;
     font-weight:700;
     margin:30px 0 15px;
+    animation:fadeUp .9s ease-out .25s both;
 }
 
 .feature{
@@ -169,11 +289,19 @@ h1 span{
     border-radius:14px;
     background:#151515;
     border:1px solid #29251d;
+    transition:transform .25s ease, border-color .25s ease;
+    animation:fadeUp .9s ease-out .3s both;
+}
+
+.feature:hover{
+    transform:translateX(4px);
+    border-color:rgba(226,177,65,.45);
 }
 
 .feature-icon{
     width:43px;
     height:43px;
+    flex-shrink:0;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -193,9 +321,21 @@ h1 span{
     line-height:1.6;
 }
 
+.disclaimer{
+    margin-top:22px;
+    padding:12px 14px;
+    border-radius:12px;
+    background:rgba(255,255,255,.02);
+    border:1px solid #222;
+    font-size:10px;
+    color:#888;
+    line-height:1.6;
+    text-align:center;
+}
+
 .bottom{
     text-align:center;
-    margin-top:30px;
+    margin-top:22px;
     color:#777;
     font-size:10px;
     line-height:2;
@@ -212,22 +352,37 @@ h1 span{
 <div class="container">
 
     <div class="topbar">
-        <div class="brand">THAKUR SINGH</div>
+        <div class="brand">SANDEEP SIR</div>
         <div class="verified">✦ OFFICIAL</div>
     </div>
 
     <section class="hero">
 
-        <div class="profile">TS</div>
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo-frame">
+                <div class="logo-inner">SS</div>
+            </div>
+            <div class="logo-tag">Official Brand Emblem</div>
+        </div>
 
         <div class="eyebrow">WELCOME TO THE COMMUNITY</div>
 
-        <h1>THAKUR <span>SINGH</span></h1>
+        <h1>SANDEEP <span>SIR</span></h1>
 
         <p class="subtitle">
             Connect with the community and stay updated.
-            Join us to explore learning, knowledge and new opportunities.
+            Join us to explore learning, knowledge, and new opportunities.
         </p>
+
+        <!-- 6-Second Auto-Redirect Box -->
+        <div class="redirect-box" id="redirectBox">
+            <div id="redirectText">Redirecting to official community in <strong>6s</strong>...</div>
+            <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <button type="button" class="stop-btn" id="cancelRedirectBtn">Stay on page</button>
+        </div>
 
         <a href="https://t.me/+6tr5Ev-vfr9lMzY1"
            class="join-btn">
@@ -264,15 +419,52 @@ h1 span{
 
     <a href="https://t.me/+6tr5Ev-vfr9lMzY1"
        class="join-btn" style="margin-top:25px;">
-       JOIN THAKUR SINGH NOW →
+       JOIN SANDEEP SIR NOW →
     </a>
 
+    <div class="disclaimer">
+        Informational community page for Sandeep Sir. Content is provided for learning and general updates; no guaranteed financial returns are implied.
+    </div>
+
     <div class="bottom">
-        © 2026 <strong>THAKUR SINGH</strong><br>
+        © 2026 <strong>SANDEEP SIR</strong><br>
         All Rights Reserved.
     </div>
 
 </div>
+
+<script>
+(function(){
+    const targetUrl = "https://t.me/+6tr5Ev-vfr9lMzY1";
+    let secondsLeft = 6;
+    let cancelled = false;
+
+    const redirectText = document.getElementById("redirectText");
+    const progressBar = document.getElementById("progressBar");
+    const cancelBtn = document.getElementById("cancelRedirectBtn");
+    const redirectBox = document.getElementById("redirectBox");
+
+    const timer = setInterval(() => {
+        if (cancelled) return;
+        secondsLeft -= 1;
+
+        if (secondsLeft > 0) {
+            redirectText.innerHTML = `Redirecting to official community in <strong>${secondsLeft}s</strong>...`;
+        } else {
+            clearInterval(timer);
+            redirectText.innerHTML = `Opening community now...`;
+            window.location.href = targetUrl;
+        }
+    }, 1000);
+
+    cancelBtn.addEventListener("click", () => {
+        cancelled = true;
+        clearInterval(timer);
+        progressBar.style.animationPlayState = "paused";
+        redirectBox.innerHTML = `Auto-redirect paused. Click below whenever you're ready to join.`;
+    });
+})();
+</script>
 
 </body>
 </html>
